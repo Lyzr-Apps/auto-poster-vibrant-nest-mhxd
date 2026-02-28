@@ -1,0 +1,22 @@
+{
+  "agent_name": "Hashtag Generator Agent",
+  "agent_id": "69a28701a96eb35aa78a9cdb",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "hashtags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of relevant hashtags without the # symbol"
+    },
+    "category": {
+      "type": "string",
+      "description": "The main content category detected"
+    }
+  },
+  "sample_response": {
+    "hashtags": ["goldenhour", "sunsetvibes", "oceanview", "beachlife", "naturephotography", "travelgram", "palmtrees", "coastalvibes", "skyporn", "magichour"],
+    "category": "Travel & Nature"
+  }
+}

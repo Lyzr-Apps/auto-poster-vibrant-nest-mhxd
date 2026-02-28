@@ -1,0 +1,26 @@
+{
+  "agent_name": "Content Generation Manager",
+  "agent_id": "69a2872263d7518fcdafa1d4",
+  "description": "Coordinates caption and hashtag sub-agents, receives user's uploaded photo, routes it for analysis, and aggregates the final caption + hashtags into a single output for user review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "caption": "string",
+    "tone": "string",
+    "scene_description": "string",
+    "hashtags": [
+      "string"
+    ],
+    "category": "string"
+  },
+  "example_response": {
+    "caption": "The AI-generated caption for the photo",
+    "tone": "The detected tone/mood",
+    "scene_description": "Description of what the photo shows",
+    "hashtags": [
+      "sample string"
+    ],
+    "category": "Content category"
+  }
+}

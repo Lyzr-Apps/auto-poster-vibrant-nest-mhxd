@@ -1,0 +1,88 @@
+{
+  "workflow_name": "PostPilot AI Social Media & Calendar Agent",
+  "workflow_description": "AI-powered social media content generation and posting workflow. Users upload photos, the manager coordinates caption writing and hashtag generation via sub-agents, then the Post & Schedule Agent publishes to Twitter and creates Google Calendar events.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Photo Upload",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Content Generation Manager",
+      "nodeCategory": "agent",
+      "agent_id": "69a2872263d7518fcdafa1d4",
+      "agent_name": "Content Generation Manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "is_manager": true,
+      "managed_agents": ["69a28701b465805dc60ec90c", "69a28701a96eb35aa78a9cdb"]
+    },
+    {
+      "id": "caption_agent",
+      "type": "Agent",
+      "label": "Caption Writer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a28701b465805dc60ec90c",
+      "agent_name": "Caption Writer Agent",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.7,
+      "is_sub_agent": true,
+      "parent_agent_id": "69a2872263d7518fcdafa1d4"
+    },
+    {
+      "id": "hashtag_agent",
+      "type": "Agent",
+      "label": "Hashtag Generator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a28701a96eb35aa78a9cdb",
+      "agent_name": "Hashtag Generator Agent",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.6,
+      "is_sub_agent": true,
+      "parent_agent_id": "69a2872263d7518fcdafa1d4"
+    },
+    {
+      "id": "post_agent",
+      "type": "Agent",
+      "label": "Post & Schedule Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a28713d6fa89687c20afc6",
+      "agent_name": "Post & Schedule Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "is_independent": true,
+      "tools": [
+        {
+          "tool_name": "twitter",
+          "tool_source": "composio",
+          "action_names": ["TWITTER_CREATION_OF_A_POST"]
+        },
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "action_names": ["GOOGLECALENDAR_CREATE_EVENT"]
+        }
+      ]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Post Result",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "caption_agent" },
+    { "source": "manager_agent", "target": "hashtag_agent" },
+    { "source": "manager_agent", "target": "post_agent" },
+    { "source": "post_agent", "target": "output_node" }
+  ]
+}

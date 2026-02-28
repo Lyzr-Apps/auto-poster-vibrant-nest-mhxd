@@ -1,0 +1,41 @@
+{
+  "agent_name": "Post & Schedule Agent",
+  "agent_id": "69a28713d6fa89687c20afc6",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "post_status": {
+      "type": "string",
+      "description": "Status of the Twitter post (success/failed)"
+    },
+    "post_url": {
+      "type": "string",
+      "description": "URL of the published tweet"
+    },
+    "calendar_event_status": {
+      "type": "string",
+      "description": "Status of calendar event creation"
+    },
+    "calendar_event_id": {
+      "type": "string",
+      "description": "ID of the created calendar event"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "description": "The scheduled date/time for the post"
+    },
+    "message": {
+      "type": "string",
+      "description": "Summary message of actions taken"
+    }
+  },
+  "sample_response": {
+    "post_status": "success",
+    "post_url": "https://twitter.com/user/status/1234567890",
+    "calendar_event_status": "success",
+    "calendar_event_id": "cal_evt_abc123",
+    "scheduled_time": "2026-02-28T14:00:00Z",
+    "message": "Successfully posted tweet and created calendar event for 2026-02-28 at 2:00 PM UTC"
+  }
+}

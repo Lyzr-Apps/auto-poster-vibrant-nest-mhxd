@@ -1,0 +1,37 @@
+{
+  "agent_name": "Content Generation Manager",
+  "agent_id": "69a2872263d7518fcdafa1d4",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "caption": {
+      "type": "string",
+      "description": "The AI-generated caption for the photo"
+    },
+    "tone": {
+      "type": "string",
+      "description": "The detected tone/mood"
+    },
+    "scene_description": {
+      "type": "string",
+      "description": "Description of what the photo shows"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of relevant hashtags"
+    },
+    "category": {
+      "type": "string",
+      "description": "Content category"
+    }
+  },
+  "sample_response": {
+    "caption": "Golden hour magic hitting different today",
+    "tone": "warm and dreamy",
+    "scene_description": "A sunset over the ocean with golden light reflecting off calm waves and silhouetted palm trees",
+    "hashtags": ["goldenhour", "sunsetvibes", "oceanview", "beachlife", "naturephotography", "travelgram", "palmtrees", "coastalvibes", "skyporn", "magichour"],
+    "category": "Travel & Nature"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "agent_name": "Caption Writer Agent",
+  "agent_id": "69a28701b465805dc60ec90c",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "caption": {
+      "type": "string",
+      "description": "The generated caption for the photo"
+    },
+    "tone": {
+      "type": "string",
+      "description": "The detected tone/mood of the photo"
+    },
+    "scene_description": {
+      "type": "string",
+      "description": "Brief description of what the photo depicts"
+    }
+  },
+  "sample_response": {
+    "caption": "Golden hour magic hitting different today",
+    "tone": "warm and dreamy",
+    "scene_description": "A sunset over the ocean with golden light reflecting off calm waves and silhouetted palm trees"
+  }
+}
